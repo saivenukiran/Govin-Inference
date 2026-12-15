@@ -14,6 +14,10 @@
 6. **Use it from another program (optional).** **Settings > Local API** shows the engine address and an access token;
    send the token as a bearer token to the OpenAI-compatible `/v1` API.
 
+## Script install (optional)
+
+Windows: `powershell -ExecutionPolicy Bypass -File .\install.ps1` downloads the installer, checks its hash and signature, then starts it. Linux: `sh install.sh` does the same for the tarball. Both stop with an error if a check fails.
+
 ## Engine alone (command line)
 
 ```

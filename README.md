@@ -4,6 +4,25 @@ Run large language models on your own NVIDIA GPU, from a desktop app or an OpenA
 
 **Release 0.4.1-rc.1 (release candidate, 2026-12-15).** Free to download, install and use; no licence key, account or sign-in. Proprietary software: see [LEGAL_NOTICE.md](LEGAL_NOTICE.md).
 
+**Download:** [the release page](https://github.com/saivenukiran/Govin-Inference/releases/tag/v0.4.1-rc.1) · [release notes](RELEASE_NOTES_0.4.1-rc.1.md)
+
+## Install
+
+**Windows 11:** download `govin-inference-0.4.1-rc.1-rtx50-windows-x64-setup.exe` from the release page, check it (see "Check what you downloaded"), run it. Or let the script do the download and the checks:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\install.ps1          # add -Silent to install without pages (administrator shell)
+```
+
+**Linux (engine alone):**
+
+```sh
+sh install.sh                                     # downloads, checks, then installs (sudo for /opt/govin and the service)
+sh install.sh --no-service --prefix "$HOME/govin" # or: without root and without a service
+```
+
+Both scripts ([install.ps1](install.ps1), [install.sh](install.sh)) download from this release page, stop if the file hash or the signature does not match, and are short enough to read first. Steps for the first run: [QUICKSTART.md](QUICKSTART.md). To uninstall on Windows: Settings > Apps.
+
 ## What is in this release
 
 | File | For |
@@ -12,7 +31,8 @@ Run large language models on your own NVIDIA GPU, from a desktop app or an OpenA
 | `govin-inference-0.4.1-rc.1-rtx50-windows-x64.msi` | Windows installer package (all users), for managed installs |
 | `govin-inference-0.4.1-rc.1-rtx50-windows-x64-engine.exe` | the engine alone (command line and local server), Windows |
 | `govin-inference-0.4.1-rc.1-rtx50-linux-x64.tar.gz` (+ `.sig`) | the engine alone for Linux (built on Ubuntu 26.04; needs glibc 2.39 or newer) |
-| `SHA256SUMS`, `CERTIFICATE.md` | how to check what you downloaded |
+| `SHA256SUMS` (release page), [CERTIFICATE.md](CERTIFICATE.md) | how to check what you downloaded |
+| [install.ps1](install.ps1), [install.sh](install.sh) | optional: download, check and install in one step (Windows / Linux) |
 
 All files are built for **NVIDIA RTX 50 series** graphics cards. Builds for RTX 30 and 40 series are planned and
 untested; other GPUs are not covered by this release.
@@ -37,7 +57,7 @@ and the certificate fingerprint with `CERTIFICATE.md` first.
 
 ## Known limits of this release candidate
 
-See the "Known limits" list in the release notes.
+See the "Known limits" table in the [release notes](RELEASE_NOTES_0.4.1-rc.1.md).
 
 ## Contact
 
